@@ -240,3 +240,102 @@
 @media (prefers-reduced-motion: reduce) {
   #login .lbox, #login .lbr .plm { animation: none; }
 }
+
+/* Keep the dashboard data and working fields prominent. */
+.dashboard-banner { padding: 15px 22px; margin-bottom: 14px; }
+.dashboard-eyebrow {
+  margin: 0 0 3px;
+  color: #ffe3bb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dashboard-banner h2 { font-size: 25px; line-height: 1.2; }
+.dashboard-banner p:last-child { margin-bottom: 0; }
+.card .register-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  max-width: 340px;
+  padding: 0 11px;
+  min-height: 40px;
+  background: #fff;
+  border: 1px solid #dcd6e7;
+  border-radius: 10px;
+}
+.register-search > svg { width: 17px; height: 17px; flex: none; color: #74658c; }
+.card .register-search input[type=search] {
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  outline: 0;
+}
+.register-search:focus-within { outline: 2px solid #7356a6; outline-offset: 1px; }
+.card .tools:has(.register-search) { align-items: center; }
+
+/* Horizontal charts use a shared scale within each card. */
+.chart-bars { --chart-color: #3565bc; gap: 5px; }
+.chart-bars--age { --chart-color: #b66a0b; }
+.chart-bars--party { --chart-color: #7850b2; }
+.chart-bars--city { --chart-color: #07816c; }
+.chart-bars__caption {
+  display: flex !important;
+  justify-content: space-between;
+  padding: 0 8px 5px;
+  color: #6d637c;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.chart-bars.lk button {
+  display: grid;
+  grid-template-columns: minmax(76px, 1fr) minmax(60px, 2fr) minmax(30px, auto);
+  gap: 10px;
+  min-height: 40px;
+  padding: 5px 8px;
+}
+.chart-bars.lk button > span:first-child { overflow-wrap: anywhere; }
+.chart-bars__track {
+  display: block;
+  height: 14px;
+  background: #ece9f2;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.chart-bars__track i {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  background: var(--chart-color);
+  border-radius: 5px;
+  transform-origin: left;
+  animation: chart-grow .45s ease-out both;
+}
+.chart-bars b, .stack td { font-variant-numeric: tabular-nums; }
+.chart-bars b { text-align: right; color: #34254b; }
+@keyframes chart-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Animate the actual form sections on opening. */
+.form > .sec { animation: section-enter .28s ease-out both; }
+.form > .sec:nth-child(2) { animation-delay: .05s; }
+.form > .sec:nth-child(3) { animation-delay: .1s; }
+dialog[open] { animation: section-enter .2s ease-out both; }
+@keyframes section-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .dashboard-banner { padding: 12px 15px; }
+  .dashboard-banner h2 { font-size: 21px; }
+  .card .register-search { max-width: none; }
+  .chart-bars.lk button { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form > .sec, dialog[open], .chart-bars__track i { animation: none; }
+}

@@ -1,5 +1,4 @@
 import React, { useMemo, type ReactNode } from 'react'
-import { FormOverview } from './FormOverview'
 
 const names: Record<string, string> = {
   class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly',
@@ -54,15 +53,9 @@ function DashboardBanner() {
   const date = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date())
   return <section className="dashboard-banner relative mb-5 overflow-hidden rounded-2xl px-5 py-6 text-white sm:px-8 sm:py-8">
     <div className="relative z-10 max-w-2xl">
-      <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide">
-        <span className="h-2 w-2 rounded-full bg-amber-300" /> MAYUR ORDER DESK
-      </div>
+      <p className="dashboard-eyebrow">Mayur Masale · Business dashboard</p>
       <h2 className="text-2xl font-bold sm:text-3xl">Business overview</h2>
-      <p className="mt-1 text-sm text-amber-50 sm:text-base">Track orders, dispatches and daily activity in one place.</p>
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <a href="#orders" className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-red-800 no-underline shadow-sm">View orders <span aria-hidden="true">→</span></a>
-        <span className="text-sm text-amber-100">{date}</span>
-      </div>
+      <p className="mt-1 text-sm text-amber-50 sm:text-base">Orders, dispatch performance and pending work · {date}</p>
     </div>
     <div className="banner-orbit" aria-hidden="true" />
   </section>
@@ -97,5 +90,5 @@ export function LegacyPage({ html, home }: { html: string; home: boolean }) {
   const route = location.hash.slice(1)
   const formKind = html.includes('class="form"') && (route === 'order' || route === 'dispatch') ? route : null
   const page = workspacePages[route]
-  return <>{home && <DashboardBanner />}{page && !formKind && <WorkspaceHeading page={page} route={route} />}{formKind && <FormOverview kind={formKind} />}{nodes}</>
+  return <>{home && <DashboardBanner />}{page && !formKind && <WorkspaceHeading page={page} route={route} />}{nodes}</>
 }
