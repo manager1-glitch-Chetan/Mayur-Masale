@@ -1,4 +1,5 @@
 import React, { useMemo, type ReactNode } from 'react'
+import { FormOverview } from './FormOverview'
 
 const names: Record<string, string> = {
   class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly',
@@ -72,5 +73,7 @@ export function LegacyPage({ html, home }: { html: string; home: boolean }) {
     template.innerHTML = html
     return Array.from(template.content.childNodes, toReact)
   }, [html])
-  return <>{home && <DashboardBanner />}{nodes}</>
+  const route = location.hash.slice(1)
+  const formKind = html.includes('class="form"') && (route === 'order' || route === 'dispatch') ? route : null
+  return <>{home && <DashboardBanner />}{formKind && <FormOverview kind={formKind} />}{nodes}</>
 }

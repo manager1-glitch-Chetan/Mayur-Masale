@@ -42,7 +42,7 @@ const READONLY = ['home'];
 /* an action is allowed when the person can write on any of these pages */
 const ACT = { order: ['orders'], dispatch: ['dispatch'], excel: ['excel'], send: ['orders', 'dispatch', 'excel', 'whatsapp'], whatsapp: ['whatsapp'], contacts: ['whatsapp', 'setup'], setup: ['setup'] };
 const NEED = {}; for (const [k, v] of Object.entries({
-  order: 'newOrder fromMsg fromText orderSave orderDraft orderEdit cvOrder cxOpen cxSave packSave', dispatch: 'dpOpen dpEdit dpSave dpCancel dpCancelOk retOpen retSave', excel: 'fbOpen fbSave fbSample upOpen upSave upBack upBackOk', send: 'sdGo retry waOpen orderSend dspSend finSend',
+  order: 'newOrder fromMsg fromText orderSave orderDraft orderEdit cvOrder cxOpen cxSave packSave', dispatch: 'dpOpen dpEdit dpSave dpCancel dpCancelOk retOpen retSave', excel: 'fbOpen fbSave fbSample fbAll fbSend upOpen upSave upBack upBackOk', send: 'sdGo retry waOpen orderSend dspSend finSend',
   whatsapp: 'reply quick tplPick tplGo simIn recIn recInOk tpEdit tpSave tpSend tpSubmit tpOk tpNo tpNoOk tpDel tpDelOk tplStd cpNew cpSave cpTest cpRetry cpGo cpDel', contacts: 'ctNew ctEdit ctSave ctImport', setup: 'imOpen imSave msEdit msSave msDel msDelOk usEdit usSave restoreOk goLive goLiveOk demoReset goDemo backup cfSave',
 })) v.split(' ').forEach(a => { NEED[a] = k; });
 const OLDKEY = { excel: 'tally', whatsapp: 'inbox' };
