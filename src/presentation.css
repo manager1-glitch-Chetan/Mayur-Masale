@@ -1,0 +1,153 @@
+/* Shared presentation styles for the workspace and registers. */
+#top {
+  min-height: 72px;
+  background: #fff;
+  border-bottom: 1px solid #e4e2eb;
+  box-shadow: 0 2px 12px #24203b0a;
+}
+#top::before { height: 3px; }
+.header-heading { flex: 1; min-width: 0; }
+.header-kicker {
+  display: block;
+  color: #6a6179;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.header-kicker span { color: #a61f18; padding: 0 3px; }
+#top #title { font-size: 25px; line-height: 1.2; color: #292239; }
+#top .who {
+  background: #f7f4fc;
+  border-color: #ded7ed;
+  color: #44315f;
+  min-height: 40px;
+}
+.sidebar-caption {
+  margin: 15px 20px 8px;
+  padding-top: 14px;
+  border-top: 1px solid #e8e2ef;
+  color: #71677e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#nav a { min-height: 48px; }
+#nav a[aria-current] { box-shadow: inset 3px 0 0 var(--k); }
+#nav a[aria-current] svg { background: var(--k); color: #fff; }
+#mode { padding-top: 7px; padding-bottom: 7px; }
+
+.workspace-heading {
+  --workspace-accent: #2858a9;
+  --workspace-soft: #e9f1ff;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 19px 22px;
+  margin-bottom: 18px;
+  border: 1px solid color-mix(in srgb, var(--workspace-accent) 22%, white);
+  border-radius: 16px;
+  background: linear-gradient(110deg, var(--workspace-soft), #fff 76%);
+}
+.workspace-heading--dispatch { --workspace-accent: #96600d; --workspace-soft: #fff1d9; }
+.workspace-heading--excel { --workspace-accent: #087253; --workspace-soft: #e2f6eb; }
+.workspace-heading--whatsapp { --workspace-accent: #087253; --workspace-soft: #e0f6ed; }
+.workspace-heading--setup { --workspace-accent: #6942a1; --workspace-soft: #f0e7ff; }
+.workspace-heading__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  color: #fff;
+  background: var(--workspace-accent);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--workspace-accent) 22%, transparent);
+}
+.workspace-heading__icon svg { width: 25px; height: 25px; }
+.workspace-heading__text { min-width: 0; }
+.workspace-heading__text p {
+  margin: 0 0 2px;
+  color: var(--workspace-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.workspace-heading__text h2 { color: #2d253c; font-size: 23px; }
+.workspace-heading__text span { color: #59566b; font-size: 15px; }
+
+/* Search and filter controls share a distinct, readable surface. */
+.card .tools {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid #e4e2ed;
+  border-radius: 12px;
+  background: #f8f7fc;
+  gap: 9px;
+}
+.card .tools + .flt { margin-top: 0; }
+.filter-panel {
+  border: 1px solid #e4e2ed;
+  border-radius: 12px;
+  background: #f8f7fc;
+  margin-bottom: 12px;
+}
+.filter-panel > summary {
+  cursor: pointer;
+  padding: 9px 12px;
+  color: #503a70;
+  font-weight: 700;
+  font-size: 14px;
+}
+.filter-panel > summary:focus-visible { outline-offset: -3px; }
+.card .filter-panel .flt {
+  border: 0;
+  border-top: 1px solid #e4e2ed;
+  border-radius: 0 0 12px 12px;
+  margin: 0;
+}
+.card .tools input[type=search] {
+  padding-left: 38px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a6179' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E") no-repeat 12px center / 17px;
+}
+.card .flt .ssb, .card .flt select, .card .flt input { background-color: #fff; border-color: #d7d2e2; }
+.card .flt .ssb.on { background: #eee7fc; color: #56358c; border-color: #8765bf; }
+.card .flt .lnk { color: #633a9a; }
+.tb { background: #eeeaf5; border: 1px solid #e2dced; padding: 4px; }
+.tb [aria-pressed=true] { color: #56358c; background: #fff; }
+.tb [aria-pressed=true] i { color: #56358c; }
+
+/* Keep numeric columns aligned and make long registers easier to scan. */
+.card .scroll:has(.stack) { border: 1px solid #dedee9; border-radius: 12px; }
+.stack th {
+  background: #eeebf7;
+  color: #45365e;
+  font-size: 14px;
+  padding: 12px 10px;
+}
+.stack td { padding: 12px 10px; border-bottom: 1px solid #e9e7ef; }
+.stack tbody tr:nth-child(even) td { background: #faf9fd; }
+.stack tbody tr:hover td { background: #f1edf9; }
+.stack .n, .tiles strong, .nums b { font-variant-numeric: tabular-nums; }
+.card .ch { padding-bottom: 10px; border-bottom: 1px solid #ece9f2; }
+.form .ch { border-bottom: 0; padding-bottom: 0; }
+.tiles > * { border-top: 3px solid var(--k, #2858a9); }
+.tiles > * > i { border: 1px solid color-mix(in srgb, var(--k) 18%, white); }
+
+@media (max-width: 760px) {
+  #top { min-height: 62px; }
+  #top #title { font-size: 21px; }
+  .header-kicker { font-size: 10px; letter-spacing: .04em; }
+  .workspace-heading { padding: 13px; gap: 11px; margin-bottom: 12px; }
+  .workspace-heading__icon { width: 39px; height: 39px; border-radius: 10px; }
+  .workspace-heading__text h2 { font-size: 19px; }
+  .workspace-heading__text span { font-size: 14px; }
+  .card .tools { padding: 8px; }
+  .card .scroll:has(.stack) { border: 0; }
+  .stack td { padding: 5px 2px; }
+  .stack tbody tr:nth-child(even) td, .stack tbody tr:hover td { background: transparent; }
+  .stack tbody tr { border: 1px solid #e3dfec; border-radius: 10px; padding: 9px 10px; margin-bottom: 8px; background: #faf9fd; }
+}

@@ -40,6 +40,12 @@ try {
       }
     }
     await page.goto('http://127.0.0.1:5179/#orders')
+    await page.getByRole('heading', { name: 'Order register' }).waitFor()
+    await page.locator('.filter-panel').first().waitFor()
+    await page.screenshot({ path: 'test-results/' + name + '-orders.png' })
+    const filters = page.locator('.filter-panel').first()
+    if (!await filters.evaluate(element => element.open)) await filters.locator('summary').click()
+    await filters.locator('.flt').waitFor()
     await page.getByRole('button', { name: 'New order', exact: true }).click()
     await page.getByRole('heading', { name: 'New order', exact: true }).waitFor()
     if (!await page.locator('#main input').count()) throw new Error('Order form did not render')

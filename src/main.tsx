@@ -5,6 +5,7 @@ import scripts from './scripts.json'
 import { LegacyPage } from './LegacyPage'
 import './legacy.css'
 import './styles.css'
+import './presentation.css'
 
 declare global {
   interface Window { renderMayurPage: (html: string) => void }
@@ -37,13 +38,17 @@ function AppShell() {
     <section id="login" hidden />
     <aside id="side" className="shadow-lg">
       <img id="logo" src="/brand/logo.svg" data-icon="/brand/icon.svg" alt="AMPS Mayur Masale, since 1980" width="400" height="280" />
+      <div className="sidebar-caption" aria-hidden="true">Workspace navigation</div>
       <nav id="nav" aria-label="Pages" />
     </aside>
     <div id="shade" data-act="menu" />
     <div id="wrap">
       <header id="top" className="shadow-sm">
         <button className="ico" id="menuBtn" data-act="menu" aria-label="Open menu" />
-        <h1 id="title">Dashboard</h1>
+        <div className="header-heading">
+          <span className="header-kicker">Mayur Masale <span aria-hidden="true">/</span> ERP workspace</span>
+          <h1 id="title">Dashboard</h1>
+        </div>
         <div id="topr" />
       </header>
       <div id="mode" />
