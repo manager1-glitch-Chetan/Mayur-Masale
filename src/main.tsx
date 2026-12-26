@@ -1,0 +1,67 @@
+import React, { useEffect } from 'react'
+import { createRoot } from 'react-dom/client'
+import { flushSync } from 'react-dom'
+import scripts from './scripts.json'
+import { LegacyPage } from './LegacyPage'
+import './legacy.css'
+import './styles.css'
+
+declare global {
+  interface Window { renderMayurPage: (html: string) => void }
+}
+
+function AppShell() {
+  useEffect(() => {
+    let cancelled = false
+    async function boot() {
+      for (const src of scripts) {
+        if (cancelled) return
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement('script')
+          script.src = src
+          script.onload = () => resolve()
+          script.onerror = () => reject(new Error('Could not load ' + src))
+          document.body.appendChild(script)
+        })
+      }
+    }
+    void boot().catch(error => {
+      const main = document.getElementById('main')
+      if (main) main.textContent = 'App could not start. Please reload.'
+      console.error(error)
+    })
+    return () => { cancelled = true }
+  }, [])
+  return <>
+    <a className="skip" href="#main">Skip to content</a>
+    <section id="login" hidden />
+    <aside id="side" className="shadow-lg">
+      <img id="logo" src="/brand/logo.svg" data-icon="/brand/icon.svg" alt="AMPS Mayur Masale, since 1980" width="400" height="280" />
+      <nav id="nav" aria-label="Pages" />
+    </aside>
+    <div id="shade" data-act="menu" />
+    <div id="wrap">
+      <header id="top" className="shadow-sm">
+        <button className="ico" id="menuBtn" data-act="menu" aria-label="Open menu" />
+        <h1 id="title">Dashboard</h1>
+        <div id="topr" />
+      </header>
+      <div id="mode" />
+      <main id="main" tabIndex={-1} />
+    </div>
+    <nav id="bnav" aria-label="Main menu" />
+    <button id="fab" data-act="aiOpen" aria-label="Ask AI" title="Ask AI" />
+    <section id="aiPanel" hidden aria-label="AI assistant" />
+    <dialog id="dlg" />
+    <div id="toast" role="status" aria-live="polite" />
+    <div id="ssp" hidden />
+  </>
+}
+
+flushSync(() => createRoot(document.getElementById('root')!).render(<AppShell />))
+// The legacy workflow engine owns dialogs and form state. React owns the page tree.
+const pageRoot = createRoot(document.getElementById('main')!)
+let revision = 0
+window.renderMayurPage = html => {
+  flushSync(() => pageRoot.render(<LegacyPage key={++revision} html={html} home={!location.hash || location.hash === '#home'} />))
+}

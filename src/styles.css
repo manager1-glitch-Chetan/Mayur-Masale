@@ -1,0 +1,56 @@
+@tailwind utilities;
+
+:root { --bg:#f4f6fb; --red:#a51e17; --dark:#78150f; --line:#dfe4ee; --ink:#292333; --soft:#5c6274; --tint:#eef1f7; --sh:0 4px 18px rgba(43,36,72,.07); }
+body { background:linear-gradient(145deg,#fff4e6 0%,#f4f6fb 36%,#f0efff 100%); }
+#side { background:linear-gradient(180deg,#fffaf2,#fff 34%,#f8f5ff); border-right-color:#e8d9cf; }
+#top { background:linear-gradient(100deg,#fff7ec,#fff 52%,#f1edff); border-bottom:1px solid #e5d9e1; }
+#title { color:#672119; }
+#nav a { border:1px solid transparent; }
+#nav a:nth-child(2) svg { color:#2563eb; }
+#nav a:nth-child(3) svg { color:#0f8b69; }
+#nav a:nth-child(4) svg { color:#a16207; }
+#nav a:nth-child(5) svg { color:#16845b; }
+#nav a:nth-child(6) svg { color:#7842bc; }
+#nav a[aria-current] { background:linear-gradient(100deg,#ffe4d6,#fff1df); border-color:#f3c5ac; }
+#mode { background:#fff0d5; color:#754609; border-color:#f3d39a; }
+#mode.live { background:#e1f6e9; color:#145c3d; }
+#main { width:100%; }
+.dashboard-banner { background:linear-gradient(115deg,#831a17 0%,#b82c19 48%,#d68119 100%); box-shadow:0 8px 24px #a52a1725; }
+.banner-orbit { position:absolute; width:260px; height:260px; right:-45px; top:-90px; border:35px solid #ffffff18; border-radius:50%; box-shadow:0 0 0 30px #ffffff0d,0 0 0 62px #ffffff0b; pointer-events:none; }
+.card, .tiles>* , .mst>nav, .wa>nav, .wz, .inbox { box-shadow:var(--sh); }
+.card { border-color:#e1e4f0; background:linear-gradient(145deg,#fff 65%,#faf8ff); }
+.card .ch h2 { color:#342954; }
+.tiles>* { position:relative; border:1px solid #d8e2f5; background:linear-gradient(135deg,#eaf2ff,#fff); }
+.tiles>*:nth-child(8n+2) { background:linear-gradient(135deg,#dff7eb,#fff); border-color:#bfe8d4; }
+.tiles>*:nth-child(8n+3) { background:linear-gradient(135deg,#fff0cb,#fff); border-color:#f3d697; }
+.tiles>*:nth-child(8n+4) { background:linear-gradient(135deg,#ffe3e1,#fff); border-color:#f0c3bc; }
+.tiles>*:nth-child(8n+5) { background:linear-gradient(135deg,#eee2ff,#fff); border-color:#dfc9f3; }
+.tiles>*:nth-child(8n+6) { background:linear-gradient(135deg,#dff5fa,#fff); border-color:#c2e5ed; }
+.tiles>*:nth-child(8n+7) { background:linear-gradient(135deg,#ffebd9,#fff); border-color:#efd4b9; }
+.tiles>*:nth-child(8n+8) { background:linear-gradient(135deg,#dcf7ed,#fff); border-color:#bbe5d5; }
+.tiles strong { color:#332342; }
+.tiles>*>i { background:#ffffffb8; color:#7543a9; }
+.btn.p { background:linear-gradient(120deg,#a51e17,#c94320); border-color:#a51e17; }
+th { background:#eeeafa; color:#45346a; }
+.tb { background:#e9e5f6; }
+#fab { background:linear-gradient(135deg,#a51e17,#e18a20); }
+@media(max-width:860px) {
+  .banner-orbit { opacity:.6; right:-130px; }
+  #top { background:linear-gradient(110deg,#fff2df,#f1eaff); }
+  #bnav { background:linear-gradient(110deg,#fff9ef,#f4efff); }
+  .dashboard-banner { margin-bottom:14px; }
+}
+@media(max-width:380px) {
+  .tiles>*>i { display:none; }
+  #topr .who span { max-width:85px; overflow:hidden; text-overflow:ellipsis; }
+}
+
+/* Shared Tailwind utilities for the existing workflow views. */
+.card { @apply rounded-2xl border; }
+.tiles > * { @apply rounded-xl; }
+#top { @apply backdrop-blur-sm; }
+#nav a, #bnav a { @apply transition-colors duration-150; }
+.btn, .ico { @apply transition-colors duration-150; }
+@media (prefers-reduced-motion: reduce) {
+  #nav a, #bnav a, .btn, .ico { transition: none; }
+}
