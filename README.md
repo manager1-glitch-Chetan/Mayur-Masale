@@ -1,4 +1,6 @@
-# Mayur Masale Order Desk
+# Mayur-Masale
+
+## Mayur Masale Order Desk
 
 React + TypeScript + Tailwind CSS frontend with the original order desk workflows retained through a compatibility layer.
 
