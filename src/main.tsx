@@ -20,7 +20,98 @@ function closeWorkspaceForm() {
   cancel?.click()
 }
 
+type Position = { x: number; y: number }
+function useMovableAssistant() {
+  useEffect(() => {
+    const fab = document.getElementById('fab')!
+    const panel = document.getElementById('aiPanel')!
+    const positions: Record<string, Position> = {}
+    try { Object.assign(positions, JSON.parse(localStorage.getItem('mayur-ai-positions') || '{}')) } catch { /* Use default placement. */ }
+    const place = (element: HTMLElement, position: Position) => {
+      const rect = element.getBoundingClientRect()
+      if (!rect.width || !rect.height) return
+      const x = Math.max(8, Math.min(position.x, window.innerWidth - rect.width - 8))
+      const y = Math.max(8, Math.min(position.y, window.innerHeight - rect.height - 8))
+      element.style.left = x + 'px'
+      element.style.top = y + 'px'
+      element.style.right = 'auto'
+      element.style.bottom = 'auto'
+      positions[element.id] = { x, y }
+    }
+    const save = () => {
+      try { localStorage.setItem('mayur-ai-positions', JSON.stringify(positions)) } catch { /* Placement remains available for this visit. */ }
+    }
+    const restore = () => {
+      for (const element of [fab, panel]) if (positions[element.id]) place(element, positions[element.id])
+    }
+    let drag: { element: HTMLElement; pointer: number; x: number; y: number; left: number; top: number; moved: boolean } | null = null
+    let suppressClick = false
+    const down = (event: PointerEvent) => {
+      if (event.button !== 0) return
+      const target = event.target as Element
+      const element = target.closest('#fab') ? fab : target.closest('#aiPanel > header') ? panel : null
+      if (!element || (element === panel && target.closest('button:not(.ai-move-handle)'))) return
+      const rect = element.getBoundingClientRect()
+      drag = { element, pointer: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, moved: false }
+      ;(event.currentTarget as Document).addEventListener('pointercancel', up)
+    }
+    const move = (event: PointerEvent) => {
+      if (!drag || drag.pointer !== event.pointerId) return
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y
+      if (!drag.moved && Math.hypot(dx, dy) < 6) return
+      drag.moved = true
+      event.preventDefault()
+      drag.element.classList.add('ai-dragging')
+      place(drag.element, { x: drag.left + dx, y: drag.top + dy })
+    }
+    const up = () => {
+      if (!drag) return
+      if (drag.moved) {
+        drag.element.classList.remove('ai-dragging')
+        suppressClick = true
+        window.setTimeout(() => { suppressClick = false }, 0)
+        save()
+      }
+      drag = null
+      document.removeEventListener('pointercancel', up)
+    }
+    const click = (event: MouseEvent) => {
+      if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false }
+    }
+    const key = (event: KeyboardEvent) => {
+      const target = event.target as Element
+      const element = target.closest('#fab') ? fab : target.closest('.ai-move-handle') ? panel : null
+      if (!element || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return
+      event.preventDefault()
+      const rect = element.getBoundingClientRect(), step = event.shiftKey ? 40 : 12
+      place(element, { x: rect.left + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0),
+        y: rect.top + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0) })
+      save()
+    }
+    const observer = new MutationObserver(restore)
+    observer.observe(panel, { attributes: true, attributeFilter: ['hidden'] })
+    document.addEventListener('pointerdown', down)
+    document.addEventListener('pointermove', move, { passive: false })
+    document.addEventListener('pointerup', up)
+    document.addEventListener('click', click, true)
+    document.addEventListener('keydown', key)
+    window.addEventListener('resize', restore)
+    restore()
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('pointerdown', down)
+      document.removeEventListener('pointermove', move)
+      document.removeEventListener('pointerup', up)
+      document.removeEventListener('pointercancel', up)
+      document.removeEventListener('click', click, true)
+      document.removeEventListener('keydown', key)
+      window.removeEventListener('resize', restore)
+    }
+  }, [])
+}
+
 function AppShell() {
+  useMovableAssistant()
   useEffect(() => {
     let cancelled = false
     async function boot() {
@@ -64,7 +155,7 @@ function AppShell() {
       <main id="main" tabIndex={-1} />
     </div>
     <nav id="bnav" aria-label="Main menu" />
-    <button id="fab" data-act="aiOpen" aria-label="Ask AI" title="Ask AI" />
+    <button id="fab" data-act="aiOpen" aria-label="Ask AI. Drag or use arrow keys to move." title="Ask AI · Drag to move" />
     <section id="aiPanel" hidden aria-label="AI assistant" />
     <dialog id="dlg" />
     <dialog id="workspaceFormDialog" aria-labelledby="workspaceFormTitle" onCancel={event => {

@@ -183,7 +183,7 @@ const chatHTML = () => `<div class="log" id="ailog">${UI.chat.length ? '' : `<di
   <div class="chips">${['Aaj kitne order aaye?', 'AMR ka pending order dikhao', 'Bill 1154 ka detail batao', 'Aaj kitna maal gaya?', 'Kis party ka dispatch pending hai?', '233 aur 245 ka difference kitna hai?', 'Kitna maal return hua?', 'WhatsApp par aaye naye orders dikhao'].map(q => `<button data-act="aiQ" data-id="${h(q)}">${h(q)}</button>`).join('')}</div>
   <div class="cmp"><textarea id="aiq" aria-label="Your question" placeholder="Sawal likhiye, ya order message paste kijiye"></textarea>${B('Ask', 'aiAsk', '', 'b')}</div>`;
 const drawChat = () => {
-  const p = $('#aiPanel'); if (p.hidden) return; p.innerHTML = `<header><i>${ic('ai', 26)}</i><h2>Mayur AI</h2><button class="ico" data-act="aiClose" aria-label="Close assistant">${ic('x')}</button></header><div class="chat">${chatHTML()}</div>`;
+  const p = $('#aiPanel'); if (p.hidden) return; p.innerHTML = `<header><button type="button" class="ico ai-move-handle" aria-label="Move assistant with arrow keys" title="Drag to move">${ic('menu')}</button><i>${ic('ai', 26)}</i><h2>Mayur AI</h2><button class="ico" data-act="aiClose" aria-label="Close assistant">${ic('x')}</button></header><div class="chat">${chatHTML()}</div>`;
   const l = $('#ailog'); if (l) l.scrollTop = 1e6;
 };
 const showPanel = on => { $('#aiPanel').hidden = !on; $('#fab').hidden = on ; if (on) drawChat(); };

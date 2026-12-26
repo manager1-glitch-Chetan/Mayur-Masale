@@ -422,3 +422,58 @@ dialog[open] { animation: section-enter .2s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   #workspaceFormDialog::backdrop { backdrop-filter: none; }
 }
+
+/* Use the available desktop canvas for entry and dispatch. */
+@media (min-width: 1000px) {
+  #workspaceFormDialog {
+    width: min(1500px, 97vw);
+    max-height: 96dvh;
+  }
+  .workspace-dialog__header { padding: 10px 20px; }
+  .workspace-dialog__body { padding: 12px 18px 0; }
+  #workspaceFormDialog .form > .sec { padding: 12px 16px; margin-bottom: 10px; }
+  #workspaceFormDialog .form .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; }
+  #workspaceFormDialog .form .ch { margin-bottom: 8px; }
+  #workspaceFormDialog .form .ch > i { width: 32px; height: 32px; }
+  #workspaceFormDialog .form .ch h2 { font-size: 18px; }
+  #workspaceFormDialog .form:has([data-b^="dp."]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+  #workspaceFormDialog .form:has([data-b^="dp."]) > .sec,
+  #workspaceFormDialog .form:has([data-b^="dp."]) > .fbar { margin: 0; }
+  #workspaceFormDialog .form:has([data-b^="dp."]) > .sec:first-child,
+  #workspaceFormDialog .form:has([data-b^="dp."]) > .fbar { grid-column: 1 / -1; }
+  #workspaceFormDialog .form:has([data-b^="dp."]) > .sec:not(:first-child) .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #workspaceFormDialog .scroll .stack { font-size: 14px; }
+  #workspaceFormDialog .scroll .stack th { white-space: normal; }
+  #workspaceFormDialog .scroll .stack :is(th, td) { padding: 7px 8px; }
+  #workspaceFormDialog .scroll .stack input { width: 78px; min-height: 38px; }
+}
+
+/* The assistant can be moved by its launcher or panel header. */
+#fab, #aiPanel > header { touch-action: none; }
+#fab { cursor: grab; }
+#aiPanel > header { cursor: grab; background: linear-gradient(110deg, #fff1df, #f4ebff); }
+#aiPanel .ai-move-handle { color: #66517c; min-width: 34px; min-height: 36px; }
+#aiPanel .ai-move-handle svg { width: 19px; height: 19px; }
+#fab.ai-dragging, #aiPanel.ai-dragging, #aiPanel.ai-dragging > header { cursor: grabbing; }
+#aiPanel { border-color: #dfd1e7; box-shadow: 0 12px 40px #30203b38; }
+#aiPanel .chips { flex-wrap: wrap; max-height: 115px; overflow-y: auto; }
+#aiPanel .chips button { background: #f8f2ff; border-color: #e0d4ee; color: #513770; }
+#aiPanel .cmp { background: #fffaf5; }
+
+/* Keep the form fully opaque while it opens. */
+#workspaceFormDialog[open] { animation: workspace-open .18s ease-out; }
+#workspaceFormDialog .form > .sec { animation: none; }
+@keyframes workspace-open {
+  from { transform: translateY(6px) scale(.995); }
+  to { transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspaceFormDialog[open] { animation: none; }
+}
