@@ -23,8 +23,8 @@ function render() {
   $('#nav').innerHTML = PAGES.map((p, i) => p[0] ? (sees(p[0]) ? `<a href="#${p[0]}"${key === p[0] ? ' aria-current="page"' : ''}>${ic(p[2])}${h(p[1])}${p[0] === 'whatsapp' && un ? `<b>${un}</b>` : ''}</a>` : '') : '').join('');
   { const pg = PAGES.find(p => p[0] === key); $('#title').innerHTML = `<i>${ic(pg[2])}</i>${route === 'order' ? (UI.od?.id ? 'Edit order' : 'New order') : route === 'track' ? 'Order journey' : h(pg[1])}`; }
   $('#bnav').innerHTML = PAGES.filter(p => sees(p[0])).map(p => `<a href="#${p[0]}"${key === p[0] ? ' aria-current="page"' : ''}><span>${ic(p[2])}${p[0] === 'whatsapp' && un ? `<b>${un}</b>` : ''}</span>${{ home: 'Home', excel: 'Excel' }[p[0]] || h(p[1])}</a>`).join('');
-  $('#topr').innerHTML = `<button class="btn s who" data-act="account" aria-label="My account">${ic('users')}<span>${h(me().name)}</span></button>`;
-  $('#mode').className = demo ? '' : 'live'; $('#mode').innerHTML = demo ? `<span class="sp">Demo mode<span class="lng">: sample parties, orders and messages. Nothing is sent.</span></span>${UI.hasOwn ? '' : can('setup') ? '<button class="lnk" data-act="goLive">Start with my own data</button>' : ''}` : `<span>${S.src === 'shared' ? 'Your data, saved online' : 'Your data, saved in this browser only'}</span>`;
+  $('#topr').innerHTML = `${demo ? '<span class="workspace-badge">Sample data</span>' : ''}<button class="btn s who" data-act="account" aria-label="My account">${ic('users')}<span>${h(me().name)}</span></button>`;
+  $('#mode').className = ''; $('#mode').innerHTML = ''; $('#mode').hidden = true;
   const y = scrollY; if (ssAt) ssClose(); window.renderMayurPage(P[route]()); recalc(); pics(); scrollTo(0, y); if (drawn !== route + (route === 'track' ? UI.tk : '')) { drawn = route + (route === 'track' ? UI.tk : ''); const m = $('#main'); m.classList.remove('in'); void m.offsetWidth; m.classList.add('in'); countUp(); }
   const l = $('#main .log'); if (l) l.scrollTop = 1e6; $('#fab').hidden = !$('#aiPanel').hidden;
 }

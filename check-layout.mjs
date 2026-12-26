@@ -18,6 +18,11 @@ try {
     await page.goto('http://127.0.0.1:5179/', { waitUntil: 'networkidle' })
     await page.locator('#login:visible, .dashboard-banner').first().waitFor({ timeout: 20000 })
     if (await page.locator('#login:visible').count()) {
+      await page.locator('#login .lbox').waitFor()
+      const animation = await page.locator('#login .lbox').evaluate(el => getComputedStyle(el).animationName)
+      if (animation !== 'login-enter') throw new Error('Login entrance animation missing')
+      await page.waitForTimeout(800)
+      await page.screenshot({ path: 'test-results/' + name + '-login.png' })
       const sample = page.locator('[data-lid]').first()
       if (await sample.count()) {
         await sample.click()

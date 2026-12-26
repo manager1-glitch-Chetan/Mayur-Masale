@@ -46,7 +46,7 @@ function AppShell() {
       <header id="top" className="shadow-sm">
         <button className="ico" id="menuBtn" data-act="menu" aria-label="Open menu" />
         <div className="header-heading">
-          <span className="header-kicker">Mayur Masale <span aria-hidden="true">/</span> ERP workspace</span>
+          <span className="header-kicker">Mayur Masale <span className="header-workspace"><span aria-hidden="true">/</span> ERP workspace</span></span>
           <h1 id="title">Dashboard</h1>
         </div>
         <div id="topr" />
