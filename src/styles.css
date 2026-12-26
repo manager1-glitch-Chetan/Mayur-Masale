@@ -108,6 +108,21 @@ th { background:#eeeafa; color:#45346a; }
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
+.form-overview__hint {
+  @apply mt-3 rounded-lg px-3 py-2 text-sm;
+  margin-bottom: 0;
+  color: #40556d;
+  background: #eaf1fa;
+}
+.form-overview__hint--warning {
+  color: #854600;
+  background: #fff0cf;
+}
+.form-overview + .form > .sec h2:focus-visible {
+  outline: 2px solid var(--section-color);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 .form-overview__steps { @apply mt-3 flex flex-wrap gap-2; }
 .form-overview__steps button {
   @apply inline-flex items-center gap-2 rounded-full border px-3 py-1;

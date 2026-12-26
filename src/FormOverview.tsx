@@ -17,7 +17,7 @@ const Truck = (props: { size?: number }) => <SymbolIcon {...props} name="truck" 
 const UserRound = (props: { size?: number }) => <SymbolIcon {...props} name="user" />
 
 type FormKind = 'order' | 'dispatch'
-type Summary = { products: number; quantity: string; reference: string }
+type Summary = { products: number; quantity: string; reference: string; hint: string; warning: boolean }
 const sections = {
   order: [
     { label: 'Party', icon: UserRound },
@@ -33,13 +33,27 @@ const sections = {
 
 function readSummary(kind: FormKind): Summary {
   const form = document.querySelector('#main .form')
-  if (!form) return { products: 0, quantity: '0', reference: '—' }
+  if (!form) return { products: 0, quantity: '0', reference: '—', hint: '', warning: false }
   const value = (selector: string) =>
     (form.querySelector(selector) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() || ''
+  const dispatchBags = [...form.querySelectorAll<HTMLInputElement>('[data-b^="dp.bags."]')]
+  const orderBags = [...form.querySelectorAll<HTMLInputElement>('[data-b^="od.lines."][data-b$=".bags"]')]
   const products = kind === 'order'
     ? [...form.querySelectorAll<HTMLInputElement>('[data-b^="od.lines."][data-b$=".product"]')]
         .filter(input => input.value.trim()).length
-    : form.querySelectorAll('[data-b^="dp.bags."]').length
+    : dispatchBags.filter(input => Number(input.value) > 0).length
+  const overLimit = kind === 'dispatch' && dispatchBags.some(input =>
+    input.max !== '' && Number(input.value) > Number(input.max))
+  const missingPack = kind === 'order' && orderBags.some(input => {
+    const pack = input.dataset.b?.replace(/\.bags$/, '.pack')
+    const select = [...form.querySelectorAll<HTMLSelectElement>('select[data-b]')]
+      .find(item => item.dataset.b === pack)
+    return Number(input.value) > 0 && !(Number(select?.value) > 0)
+  })
+  const hint = overLimit ? 'Dispatch bags exceed the pending quantity.'
+    : missingPack ? 'Select a pack size to calculate the total quantity.'
+    : kind === 'dispatch' ? 'Quantities update as you enter dispatch bags.'
+    : 'Quantities update as you enter bags and pack sizes.'
   const quantity = kind === 'order'
     ? form.querySelector('[data-c="ot"]')?.textContent?.trim()
     : String([...form.querySelectorAll('[data-c="dq"]')]
@@ -48,11 +62,13 @@ function readSummary(kind: FormKind): Summary {
     products,
     quantity: quantity || '0',
     reference: value(kind === 'order' ? '[data-b="od.party"]' : '[data-b="dp.billNo"]') || '—',
+    hint,
+    warning: overLimit || missingPack,
   }
 }
 
 export function FormOverview({ kind }: { kind: FormKind }) {
-  const [summary, setSummary] = useState<Summary>({ products: 0, quantity: '0', reference: '—' })
+  const [summary, setSummary] = useState<Summary>({ products: 0, quantity: '0', reference: '—', hint: '', warning: false })
   useEffect(() => {
     let frame = 0
     const update = () => {
@@ -71,7 +87,13 @@ export function FormOverview({ kind }: { kind: FormKind }) {
   }, [kind])
 
   const jump = (index: number) => {
-    document.querySelectorAll('#main .form > .sec')[index]?.scrollIntoView({
+    const section = document.querySelectorAll<HTMLElement>('#main .form > .sec')[index]
+    const heading = section?.querySelector<HTMLElement>('h2')
+    if (heading) {
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
+    }
+    section?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       block: 'start',
     })
@@ -94,6 +116,9 @@ export function FormOverview({ kind }: { kind: FormKind }) {
       <div><span>Total quantity</span><strong>{summary.quantity}</strong></div>
       <div><span>{kind === 'order' ? 'Party' : 'Invoice no.'}</span><strong title={summary.reference}>{summary.reference}</strong></div>
     </div>
+    {summary.hint && <p className={`form-overview__hint${summary.warning ? ' form-overview__hint--warning' : ''}`} role="status">
+      {summary.hint}
+    </p>}
     <nav className="form-overview__steps" aria-label="Jump to form section">
       {sections[kind].map(({ label, icon: Icon }, index) =>
         <button key={label} type="button" onClick={() => jump(index)}>
