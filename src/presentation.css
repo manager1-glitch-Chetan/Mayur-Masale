@@ -339,3 +339,86 @@ dialog[open] { animation: section-enter .2s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .form > .sec, dialog[open], .chart-bars__track i { animation: none; }
 }
+
+/* Workspace forms open over the current register. */
+#workspaceFormDialog {
+  width: min(860px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(92dvh, 1050px);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid #e5dce5;
+  background: #f7f4f6;
+}
+#workspaceFormDialog[open] { display: flex; flex-direction: column; }
+#workspaceFormDialog::backdrop { background: #20172580; backdrop-filter: blur(3px); }
+.workspace-dialog__header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 13px;
+  padding: 15px 22px;
+  color: #fff;
+  background: linear-gradient(110deg, #251c27, #771b22 76%, #a92120);
+  border-bottom: 3px solid #ec4535;
+}
+.workspace-dialog__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #bf2928;
+  flex: none;
+}
+.workspace-dialog__icon svg { width: 23px; height: 23px; }
+.workspace-dialog__header h2 { color: #fff; font-size: 21px; }
+.workspace-dialog__header p { color: #f2d6d7; font-size: 13px; margin: 2px 0 0; }
+.workspace-dialog__close {
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+  background: #ffffff16;
+  color: #fff;
+  font-size: 25px;
+}
+.workspace-dialog__close:hover { background: #ffffff30; }
+.workspace-dialog__body { overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 0; }
+#workspaceFormDialog .form { max-width: none; }
+#workspaceFormDialog .form .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#workspaceFormDialog .form > .sec { padding: 16px; margin-bottom: 12px; background: #fff; }
+#workspaceFormDialog .form .ch { margin-bottom: 12px; }
+#workspaceFormDialog .form > .fbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  margin: 0 -20px;
+  padding: 12px 20px;
+  border-radius: 0;
+  background: #fff;
+}
+
+/* Compact registers leave more room for records. */
+.workspace-heading { padding: 10px 15px; gap: 12px; margin-bottom: 12px; }
+.workspace-heading__icon { width: 38px; height: 38px; border-radius: 10px; }
+.workspace-heading__icon svg { width: 20px; height: 20px; }
+.workspace-heading__text h2 { font-size: 19px; }
+.workspace-heading__text span { font-size: 14px; }
+.card .stack td { padding-top: 8px; padding-bottom: 8px; }
+.filter-panel > summary { padding-top: 7px; padding-bottom: 7px; }
+@media (max-width: 760px) {
+  #workspaceFormDialog { width: calc(100vw - 16px); max-height: 94dvh; }
+  .workspace-dialog__header { padding: 11px 13px; }
+  .workspace-dialog__body { padding: 10px 10px 0; }
+  #workspaceFormDialog .form > .sec { padding: 11px; }
+  #workspaceFormDialog .form > .fbar { margin: 0 -10px; padding: 9px 10px; }
+  .card .stack td { padding-top: 4px; padding-bottom: 4px; }
+}
+@media (max-width: 540px) {
+  #workspaceFormDialog .form .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspaceFormDialog::backdrop { backdrop-filter: none; }
+}

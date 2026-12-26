@@ -38,6 +38,9 @@ try {
   await page.getByText('Layout test party', { exact: true }).first().waitFor()
   await page.locator('#q-orders').fill('Layout test party')
   await page.getByText('Layout test party', { exact: true }).first().waitFor()
+  if (!await page.locator('.filter-panel').first().evaluate(el => el.open)) {
+    await page.locator('.filter-panel > summary').first().click()
+  }
   await page.locator('#tc-orders').click()
   await page.locator('#q-orders').fill('Layout test party')
   await page.getByText('Layout test party', { exact: true }).first().locator('..').locator('..').locator('[data-act="orderOpen"]').click()

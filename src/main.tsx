@@ -2,13 +2,22 @@ import React, { useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import scripts from './scripts.json'
-import { LegacyPage } from './LegacyPage'
+import { LegacyPage, WorkspaceForm } from './LegacyPage'
 import './legacy.css'
 import './styles.css'
 import './presentation.css'
 
 declare global {
-  interface Window { renderMayurPage: (html: string) => void }
+  interface Window {
+    renderMayurPage: (html: string) => void
+    getMayurFormBackground?: () => { html: string; route: string; home: boolean; title: string }
+  }
+}
+
+function closeWorkspaceForm() {
+  const dialog = document.getElementById('workspaceFormDialog') as HTMLDialogElement
+  const cancel = dialog.querySelector<HTMLButtonElement>('.fbar [data-act="go"], .fbar [data-act="dTab"]')
+  cancel?.click()
 }
 
 function AppShell() {
@@ -58,6 +67,10 @@ function AppShell() {
     <button id="fab" data-act="aiOpen" aria-label="Ask AI" title="Ask AI" />
     <section id="aiPanel" hidden aria-label="AI assistant" />
     <dialog id="dlg" />
+    <dialog id="workspaceFormDialog" aria-labelledby="workspaceFormTitle" onCancel={event => {
+      event.preventDefault()
+      closeWorkspaceForm()
+    }} />
     <div id="toast" role="status" aria-live="polite" />
     <div id="ssp" hidden />
   </>
@@ -67,6 +80,26 @@ flushSync(() => createRoot(document.getElementById('root')!).render(<AppShell />
 // The legacy workflow engine owns dialogs and form state. React owns the page tree.
 const pageRoot = createRoot(document.getElementById('main')!)
 let revision = 0
+let previousPage = { html: '', route: 'orders', home: false, title: 'Orders' }
 window.renderMayurPage = html => {
-  flushSync(() => pageRoot.render(<LegacyPage key={++revision} html={html} home={!location.hash || location.hash === '#home'} />))
+  const route = location.hash.slice(1) || 'home'
+  const home = route === 'home'
+  const isForm = html.includes('class="form"') && (route === 'order' || route === 'dispatch')
+  const dialog = document.getElementById('workspaceFormDialog') as HTMLDialogElement
+  const titleElement = document.getElementById('title')!
+  const title = titleElement.textContent || 'Form'
+  if (isForm) {
+    const formTitle = route === 'dispatch' ? 'Dispatch details' : title
+    if (!previousPage.html && window.getMayurFormBackground) previousPage = window.getMayurFormBackground()
+    if (previousPage.html) titleElement.textContent = previousPage.title
+    flushSync(() => pageRoot.render(<React.Fragment key={++revision}>
+      <LegacyPage html={previousPage.html} route={previousPage.route} home={previousPage.home} />
+      <WorkspaceForm html={html} title={formTitle} onClose={closeWorkspaceForm} />
+    </React.Fragment>))
+    if (!dialog.open) dialog.showModal()
+  } else {
+    if (dialog.open) dialog.close()
+    previousPage = { html, route, home, title }
+    flushSync(() => pageRoot.render(<LegacyPage key={++revision} html={html} route={route} home={home} />))
+  }
 }

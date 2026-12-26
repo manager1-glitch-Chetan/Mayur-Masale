@@ -17,6 +17,13 @@ function countUp() { if (calm()) return; const L = $$('#main .cu').map(e => [e, 
 const accessMap = u => Object.fromEntries(PAGES.map(p => [p[0], accessOf(u, p[0]) || 'n']));
 const PW = (label, path, hint) => F(label, path, { hint }).replace('type="text"', 'type="password"').replace('autocomplete="off"', 'autocomplete="new-password"');
 let route = 'home', drawn = '';
+window.getMayurFormBackground = () => {
+  if (sees('orders')) return { html: P.orders(), route: 'orders', home: false, title: 'Orders' };
+  const draft = UI.dp;
+  UI.dp = null;
+  try { return { html: P.dispatch(), route: 'dispatch', home: false, title: 'Dispatch' }; }
+  finally { UI.dp = draft; }
+};
 function render() {
   stale = false; const inn = signedIn(); document.body.classList.toggle('out', !inn); $('#login').hidden = inn; if (!inn) return drawLogin(); $('#login').innerHTML = ''; if (!P[route] || !sees(route)) route = 'home';
   const un = all('messages').filter(m => m.dir === 'in' && !m.read).length, key = ['order', 'track'].includes(route) ? 'orders' : route, demo = S.src === 'demo';
@@ -28,7 +35,7 @@ function render() {
   const y = scrollY; if (ssAt) ssClose(); window.renderMayurPage(P[route]()); recalc(); pics(); scrollTo(0, y); if (drawn !== route + (route === 'track' ? UI.tk : '')) { drawn = route + (route === 'track' ? UI.tk : ''); const m = $('#main'); m.classList.remove('in'); void m.offsetWidth; m.classList.add('in'); countUp(); }
   const l = $('#main .log'); if (l) l.scrollTop = 1e6; $('#fab').hidden = !$('#aiPanel').hidden;
 }
-const busy = () => $('#dlg').open || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') && $('#main').contains(document.activeElement);
+const busy = () => $('#dlg').open || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') && ($('#main').contains(document.activeElement) || $('#workspaceFormDialog').contains(document.activeElement));
 const refresh = () => { if (busy()) stale = true; else render(); };
 const go = p => { document.body.classList.remove('menu'); if ($('#dlg').open) $('#dlg').close(); if (location.hash === '#' + p) { route = p; render(); } else location.hash = p; };
 
@@ -269,7 +276,7 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { const f = !signedIn() ? null : route === 'order' ? A.orderSave : route === 'dispatch' && UI.dp ? A.dpSave : null; if (f) { e.preventDefault(); if (!$('#dlg').open && !e.repeat) run(f); } return; }
   if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
   if (t.id === 'aiq') { e.preventDefault(); run(A.aiAsk); } else if (t.id === 'ibt') { e.preventDefault(); run(() => A.reply(UI.ib.phone)); }
-  else if (/^od-lines-\d+-/.test(t.id)) { e.preventDefault(); const L = $$('.line input,.line select'), n = L[L.indexOf(t) + 1]; if (n) n.focus(); else A.lineAdd(); } else if (/^dp-/.test(t.id) && t.type !== 'radio') { e.preventDefault(); const L = $$('#main [id^=dp-]:enabled').filter(x => x.type !== 'radio'); L[L.indexOf(t) + 1]?.focus(); }
+  else if (/^od-lines-\d+-/.test(t.id)) { e.preventDefault(); const L = $$('.line input,.line select'), n = L[L.indexOf(t) + 1]; if (n) n.focus(); else A.lineAdd(); } else if (/^dp-/.test(t.id) && t.type !== 'radio') { e.preventDefault(); const L = $$('#workspaceFormDialog [id^=dp-]:enabled').filter(x => x.type !== 'radio'); L[L.indexOf(t) + 1]?.focus(); }
 });
 addEventListener('hashchange', () => { route = location.hash.slice(1) || 'home'; document.body.classList.remove('menu'); if ($('#dlg').open) $('#dlg').close(); render(); scrollTo(0, 0); });
 $('#dlg').addEventListener('close', () => { if (stale) render(); });

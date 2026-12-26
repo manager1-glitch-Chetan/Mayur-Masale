@@ -1,4 +1,5 @@
 import React, { useMemo, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 const names: Record<string, string> = {
   class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly',
@@ -81,14 +82,30 @@ function WorkspaceHeading({ page, route }: { page: typeof workspacePages[string]
     </div>
   </section>
 }
-export function LegacyPage({ html, home }: { html: string; home: boolean }) {
+function HtmlContent({ html }: { html: string }) {
   const nodes = useMemo(() => {
     const template = document.createElement('template')
     template.innerHTML = html
     return Array.from(template.content.childNodes, toReact)
   }, [html])
-  const route = location.hash.slice(1)
-  const formKind = html.includes('class="form"') && (route === 'order' || route === 'dispatch') ? route : null
+  return <>{nodes}</>
+}
+
+export function LegacyPage({ html, route, home }: { html: string; route: string; home: boolean }) {
   const page = workspacePages[route]
-  return <>{home && <DashboardBanner />}{page && !formKind && <WorkspaceHeading page={page} route={route} />}{nodes}</>
+  return <>{home && <DashboardBanner />}{page && <WorkspaceHeading page={page} route={route} />}<HtmlContent html={html} /></>
+}
+
+export function WorkspaceForm({ html, title, onClose }: { html: string; title: string; onClose: () => void }) {
+  const target = document.getElementById('workspaceFormDialog')!
+  return createPortal(<>
+    <header className="workspace-dialog__header">
+      <div className="workspace-dialog__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4" /></svg>
+      </div>
+      <div><h2 id="workspaceFormTitle">{title}</h2><p>Mayur Masale · Order desk</p></div>
+      <button type="button" className="workspace-dialog__close" aria-label="Close form" onClick={onClose}>×</button>
+    </header>
+    <div className="workspace-dialog__body"><HtmlContent html={html} /></div>
+  </>, target)
 }
